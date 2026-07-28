@@ -33,7 +33,7 @@
   .pop .meta{font-size:12.5px;color:#36475c;margin:6px 0 0;line-height:1.45;} .pop .meta b{color:var(--ink);}
   .pop .badge{margin-top:9px;display:inline-flex;align-items:center;gap:6px;background:#eef4f6;color:#16335c;border:1px solid #d4e0e8;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:8px;}
   .pop .zoomline{margin-top:9px;font-size:11px;color:var(--muted);font-style:italic;}
-</style></head>
+.legend-head{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;}.legend-head h2{margin:0;}.legend-toggle{font-size:13px;color:var(--muted);transition:transform .15s;line-height:1;}.legend.collapsed .legend-toggle{transform:rotate(-90deg);}.legend.collapsed .legend-body{display:none;}.legend.collapsed{width:auto;}@media (max-width:600px){header{padding:10px 14px;gap:10px;}.titles h1{font-size:16px;}.titles p{font-size:11px;}.logo{width:24px;height:24px;} .logo svg{width:24px;height:24px;}.legend{width:196px;font-size:12px;max-height:56vh;padding:10px 12px;}.legend .marker-row .ic{width:26px;}.reset-btn{font-size:12px;padding:6px 10px;}}</style></head>
 <body>
 <div id="app">
   <header>
@@ -109,7 +109,7 @@ map.addControl(new ResetControl());
 
 var Legend=L.Control.extend({options:{position:"bottomright"},onAdd:function(){
   var c=L.DomUtil.create("div","legend"); L.DomEvent.disableClickPropagation(c); L.DomEvent.disableScrollPropagation(c);
-  var html='<h2>Delivery Zones</h2>';
+  var html='';
   ["T1","T2","T3","T4"].forEach(function(t){
     html+='<div class="tier-label"><span class="chip" style="background:'+TIER_COLORS[t]+'"></span>'+TIER_NAMES[t]+'</div>';
     ZONES.filter(function(z){return z.tier===t;}).forEach(function(z){html+='<div class="row" data-z="'+z.label+'"><span class="name">'+z.label+'</span></div>';});
@@ -117,7 +117,7 @@ var Legend=L.Control.extend({options:{position:"bottomright"},onAdd:function(){
   html+='<hr/><div class="marker-row"><span class="ic"><svg width="22" height="22" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="vbl"><rect x="36" y="6" width="28" height="88" rx="14"/></clipPath><clipPath id="hbl"><rect x="6" y="36" width="88" height="28" rx="14"/></clipPath></defs><circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#16335c" stroke-width="3"/><g transform="translate(20,20) scale(0.8)"><g clip-path="url(#hbl)"><rect x="0" y="30" width="50" height="40" fill="#FBC40D"/><rect x="50" y="30" width="50" height="40" fill="#A0C4C1"/></g><g clip-path="url(#vbl)"><rect x="30" y="0" width="40" height="100" fill="#ED3F36"/><polygon points="36,36 64,64 64,100 36,100" fill="#14315C"/></g></g></svg></span><span>Capsule Pharmacy &amp; Orientation</span></div>'
     +'<div class="marker-row"><span class="ic"><svg width="28" height="19" viewBox="0 0 46 32" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="7" width="30" height="17" rx="2.5" fill="#ffffff" stroke="#16335c" stroke-width="1.6"/><path d="M32.5,9 L39,9 C40,9 40.8,9.4 41.4,10.2 L44,14 C44.4,14.6 44.6,15.3 44.6,16 L44.6,22 C44.6,23.1 43.7,24 42.6,24 L32.5,24 Z" fill="#ffffff" stroke="#16335c" stroke-width="1.6" stroke-linejoin="round"/><path d="M34.6,11 L39,11 L42.2,15 L34.6,15 Z" fill="#bcd4e8"/><g transform="translate(6.5,11)"><rect x="3.1" y="0" width="2.8" height="11" rx="1.4" fill="#e8502e"/><rect x="0" y="4.1" width="11" height="2.8" rx="1.4" fill="#f2b705"/><rect x="3.1" y="4.1" width="2.8" height="2.8" fill="#14b1a3"/></g><rect x="20" y="11.3" width="8" height="3" rx="1.5" fill="#cfe0ec"/><circle cx="21" cy="19" r="1.4" fill="#cfe0ec"/><circle cx="25.5" cy="19" r="1.4" fill="#cfe0ec"/><circle cx="11" cy="24.6" r="4" fill="#1b2a44"/><circle cx="11" cy="24.6" r="1.6" fill="#fff"/><circle cx="37" cy="24.6" r="4" fill="#1b2a44"/><circle cx="37" cy="24.6" r="1.6" fill="#fff"/></svg></span><span>Mobile Hub (approx. area)</span></div>'
     +'<p class="foot">Hub locations are circled in the approximate area, not the exact spots.</p>';
-  c.innerHTML=html; c.querySelectorAll(".row").forEach(function(r){r.addEventListener("click",function(){focusZone(r.dataset.z);});}); return c;}});
+  c.innerHTML='<div class="legend-head"><h2>Delivery Zones</h2><span class="legend-toggle">▾</span></div><div class="legend-body">'+html+'</div>'; var head=c.querySelector(".legend-head"); head.addEventListener("click",function(){c.classList.toggle("collapsed");}); if(window.innerWidth<600){c.classList.add("collapsed");} c.querySelectorAll(".row").forEach(function(r){r.addEventListener("click",function(){focusZone(r.dataset.z); if(window.innerWidth<600){c.classList.add("collapsed");}});}); return c;}});
 map.addControl(new Legend());
 resetView();
 </script>
